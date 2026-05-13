@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Robot Framework Setup Guide</title>
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f9;
+            color: #222;
+            line-height: 1.7;
+        }
+
+        .sidebar {
+            position: fixed;
+            width: 260px;
+            height: 100vh;
+            background-color: #1f2937;
+            padding: 30px 20px;
+            overflow-y: auto;
+        }
+
+        .sidebar h2 {
+            color: white;
+            margin-bottom: 30px;
+            font-size: 22px;
+        }
+
+        .sidebar a {
+            display: block;
+            color: #d1d5db;
+            text-decoration: none;
+            margin-bottom: 14px;
+            transition: 0.2s;
+            font-size: 15px;
+        }
+
+        .sidebar a:hover {
+            color: white;
+            padding-left: 5px;
+        }
+
+        .content {
+            margin-left: 280px;
+            padding: 40px;
+            max-width: 1200px;
+        }
+
+        .section {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        h1 {
+            margin-bottom: 20px;
+            font-size: 36px;
+        }
+
+        h2 {
+            margin-bottom: 20px;
+            color: #111827;
+        }
+
+        h3 {
+            margin-top: 20px;
+            margin-bottom: 10px;
+        }
+
+        p {
+            margin-bottom: 15px;
+        }
+
+        pre {
+            background-color: #111827;
+            color: #f9fafb;
+            padding: 18px;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin-top: 15px;
+            margin-bottom: 20px;
+        }
+
+        code {
+            font-family: Consolas, monospace;
+        }
+
+        ul {
+            margin-left: 20px;
+            margin-bottom: 20px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        .note {
+            background-color: #fff7ed;
+            border-left: 5px solid #f97316;
+            padding: 18px;
+            border-radius: 6px;
+            margin-top: 20px;
+        }
+
+        .success {
+            background-color: #ecfdf5;
+            border-left: 5px solid #10b981;
+            padding: 18px;
+            border-radius: 6px;
+            margin-top: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        table th,
+        table td {
+            border: 1px solid #ddd;
+            padding: 14px;
+            text-align: left;
+        }
+
+        table th {
+            background-color: #f3f4f6;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+    </style>
+
+</head>
+<body>
+
+<div class="sidebar">
+
+    <h2>Robot Framework</h2>
+
+    <a href="#overview">Overview</a>
+    <a href="#requirements">Requirements</a>
+    <a href="#python">Install Python</a>
+    <a href="#pycharm">Install PyCharm</a>
+    <a href="#robotframework">Install Robot Framework</a>
+    <a href="#seleniumlibrary">Install SeleniumLibrary</a>
+    <a href="#projectsetup">Project Setup</a>
+    <a href="#structure">Folder Structure</a>
+    <a href="#firsttest">First Test</a>
+    <a href="#execution">Execution</a>
+    <a href="#reports">Reports</a>
+    <a href="#bestpractices">Best Practices</a>
+    <a href="#commands">Commands</a>
+
+</div>
+
+<div class="content">
+
+    <div class="section" id="overview">
+
+        <h1>Robot Framework Setup Guide</h1>
+
+        <p style="margin-top: -10px; font-size: 16px; color: #6b7280;">
+            By Hashmad Ali
+        </p>
+
+        <p>
+            This guide covers the complete setup process for creating a Robot Framework automation project using Python, PyCharm, and SeleniumLibrary.
+        </p>
+
+        <div class="note">
+            Recommended for beginners and intermediate automation engineers building scalable UI automation frameworks.
+        </div>
+
+    </div>
+
+    <div class="section" id="requirements">
+
+        <h2>System Requirements</h2>
+
+        <ul>
+            <li>Python 3.10+</li>
+            <li>PyCharm Community or Professional</li>
+        </ul>
+
+    </div>
+
+    <div class="section" id="python">
+
+        <h2>1. Install Python</h2>
+
+        <p>Download Python from the official website:</p>
+
+        <pre><code>https://www.python.org/downloads/</code></pre>
+
+        <h3>Important</h3>
+
+        <ul>
+            <li>Enable "Add Python to PATH"</li>
+            <li>Verify installation after setup</li>
+            <li>Verify if you have latest pip <br>
+              How to verify latest ?<br>
+            > pip3 -V<br>
+              How to upgrade to latest ?<br>
+            > pip3 install --upgrade pip</li>
+        </ul>
+
+        <pre><code>python3 -V</code></pre>
+
+    </div>
+
+    <div class="section" id="pycharm">
+
+        <h2>2. Install PyCharm</h2>
+
+        <p>Download PyCharm:</p>
+
+        <pre><code>https://www.jetbrains.com/pycharm/download/</code></pre>
+
+        <h3>Recommended Plugins</h3>
+
+        <table>
+            <tr>
+                <th>Plugin</th>
+                <th>Purpose</th>
+            </tr>
+            <tr>
+                <td>Robot Framework Support</td>
+                <td>Syntax highlighting and IntelliSense</td>
+            </tr>
+            <tr>
+                <td>IdeaVim (Optional)</td>
+                <td>Vim key bindings</td>
+            </tr>
+            <tr>
+                <td>Test Automation by JetBrain</td>
+                <td>The Test Automation plugin helps develop and maintain automated UI tests.</td>
+            </tr>
+        </table>
+
+    </div>
+
+    <div class="section" id="robotframework">
+
+        <h2>3. Install Robot Framework</h2>
+
+        <pre><code>pip install robotframework</code></pre>
+
+        <p>Verify installation:</p>
+
+        <pre><code>robot --version</code></pre>
+
+    </div>
+
+    <div class="section" id="seleniumlibrary">
+
+        <h2>4. Install SeleniumLibrary</h2>
+
+        <pre><code>pip install robotframework-seleniumlibrary</code></pre>
+
+        <p>Optional browser driver manager:</p>
+
+        <pre><code>pip install webdriver-manager</code></pre>
+
+    </div>
+
+    <div class="section" id="projectsetup">
+
+        <h2>5. Create Project</h2>
+
+        <h3>Create New Project in PyCharm</h3>
+
+        <ul>
+            <li>Open PyCharm</li>
+            <li>Create New Project</li>
+            <li>Select Python Interpreter</li>
+            <li>Create Virtual Environment</li>
+        </ul>
+
+        <div class="success">
+            Using virtual environments keeps dependencies isolated and maintainable.
+        </div>
+
+    </div>
+
+    <div class="section" id="structure">
+
+        <h2>6. Recommended Folder Structure</h2>
+
+        <pre><code>
+Project/
+│
+├── tests/
+├── resources/
+├── keywords/
+├── variables/
+├── reports/
+├── drivers/
+├── docs/
+├── requirements.txt
+└── README.md
+        </code></pre>
+
+    </div>
+
+    <div class="section" id="firsttest">
+
+        <h2>7. Create First Test</h2>
+
+        <p>Create file:</p>
+
+        <pre><code>tests/google_test.robot</code></pre>
+
+        <pre><code>
+*** Settings ***
+Library    SeleniumLibrary
+
+*** Variables ***
+${URL}    https://google.com
+${BROWSER}    chrome
+
+*** Test Cases ***
+Open Google Homepage
+    Open Browser    ${URL}    ${BROWSER}
+    Maximize Browser Window
+    Sleep    3s
+    Close Browser
+        </code></pre>
+
+    </div>
+
+    <div class="section" id="execution">
+
+        <h2>8. Execute Tests</h2>
+
+        <h3>Run All Tests</h3>
+
+        <pre><code>robot tests/</code></pre>
+
+        <h3>Generate Reports Folder</h3>
+
+        <pre><code>robot -d reports tests/</code></pre>
+
+        <h3>Run Specific Test</h3>
+
+        <pre><code>robot -t "Open Google Homepage" tests/</code></pre>
+
+    </div>
+
+    <div class="section" id="reports">
+
+        <h2>9. Reports and Logs</h2>
+
+        <p>Robot Framework automatically generates:</p>
+
+        <ul>
+            <li>report.html</li>
+            <li>log.html</li>
+            <li>output.xml</li>
+        </ul>
+
+        <h3>Open Report</h3>
+
+        <pre><code>reports/report.html</code></pre>
+
+    </div>
+
+    <div class="section" id="bestpractices">
+
+        <h2>10. Best Practices</h2>
+
+        <ul>
+            <li>Keep locators centralized</li>
+            <li>Create reusable keywords</li>
+            <li>Avoid hardcoded waits</li>
+            <li>Use meaningful test names</li>
+            <li>Keep tests independent</li>
+            <li>Separate test data from tests</li>
+            <li>Maintain proper folder structure</li>
+        </ul>
+
+    </div>
+
+    <div class="section" id="commands">
+
+        <h2>11. Useful Commands Cheat Sheet</h2>
+
+        <table>
+
+            <tr>
+                <th>Command</th>
+                <th>Description</th>
+            </tr>
+
+            <tr>
+                <td>robot tests/</td>
+                <td>Run all tests</td>
+            </tr>
+
+            <tr>
+                <td>robot -d reports tests/</td>
+                <td>Store reports in reports folder</td>
+            </tr>
+
+            <tr>
+                <td>robot -i smoke tests/</td>
+                <td>Run smoke tests</td>
+            </tr>
+
+            <tr>
+                <td>robot -e regression tests/</td>
+                <td>Exclude regression tests</td>
+            </tr>
+
+            <tr>
+                <td>pip freeze > requirements.txt</td>
+                <td>Export dependencies</td>
+            </tr>
+
+        </table>
+
+    </div>
+
+</div>
+
+</body>
+</html>
