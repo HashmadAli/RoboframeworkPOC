@@ -1,0 +1,8 @@
+.venv/
+.idea/
+__pycache__/
+results/
+*.pyc
+output.xml
+log.html
+report.html
